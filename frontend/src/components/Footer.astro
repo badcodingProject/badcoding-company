@@ -1,3 +1,9 @@
+---
+const whatsappUrl = 'https://wa.me/6281271808121?text=Halo%20BadCoding%20Project%2C%20saya%20mau%20diskusi%20project%20website%20atau%20aplikasi.';
+const email = 'badcoding3@gmail.com';
+const instagramUrl = 'https://www.instagram.com/badcodingproject?igsh=MWw3MmtzdjIxNm1z&utm_source=qr';
+---
+
 <footer class="border-t border-white/8 bg-slate-950/70 py-14">
   <div class="bc-container grid gap-10 md:grid-cols-2 lg:grid-cols-4">
     <div>
@@ -40,11 +46,15 @@
     <div>
       <h4 class="text-sm font-black uppercase tracking-[0.25em] text-slate-300">Kontak & Sosial</h4>
       <div class="mt-4 grid gap-3 text-sm text-slate-400">
-        <a href="https://www.instagram.com/badcodingproject?igsh=MWw3MmtzdjIxNm1z&utm_source=qr" target="_blank" rel="noreferrer" class="hover:text-white">
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" class="hover:text-white">
+          WhatsApp Business: 081271808121
+        </a>
+        <a href={`mailto:${email}`} class="hover:text-white">
+          Email: {email}
+        </a>
+        <a href={instagramUrl} target="_blank" rel="noreferrer" class="hover:text-white">
           Instagram BadCoding Project
         </a>
-        <span>WhatsApp: menyusul</span>
-        <span>Email: menyusul</span>
         <span>GitHub: menyusul</span>
         <span>LinkedIn: menyusul</span>
       </div>
@@ -52,7 +62,7 @@
   </div>
 
   <div class="bc-container mt-10">
-    <div class="bc-divider"></div>
+    <div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
     <div class="mt-6 flex flex-col gap-3 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
       <p>© 2026 BadCoding Project. Built for long-term growth.</p>
       <p>“Bad” di nama, bagus di hasil.</p>

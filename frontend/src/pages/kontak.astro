@@ -2,53 +2,86 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+
+const whatsappUrl = 'https://wa.me/6281271808121?text=Halo%20BadCoding%20Project%2C%20saya%20mau%20diskusi%20project%20website%20atau%20aplikasi.';
+const email = 'badcoding3@gmail.com';
+const instagramUrl = 'https://www.instagram.com/badcodingproject?igsh=MWw3MmtzdjIxNm1z&utm_source=qr';
 ---
 
 <BaseLayout title="Kontak - BadCoding Project">
   <Navbar />
 
-  <main class="py-16 md:py-20">
+  <main class="py-24 md:py-28">
     <section class="bc-container">
       <span class="bc-kicker">📩 Kontak</span>
-      <h1 class="bc-title mt-6 max-w-4xl">Mari ngobrolin ide, project, atau kolaborasi bareng BadCoding Project.</h1>
+      <h1 class="hero-title mt-6 max-w-4xl">Mari ngobrolin ide, project, atau kolaborasi bareng BadCoding Project.</h1>
       <p class="bc-muted mt-6 max-w-2xl">
-        Saat ini kanal yang paling aktif dan paling cepat untuk mulai ngobrol adalah Instagram BadCoding Project.
+        Hubungi kami lewat WhatsApp Business, email, atau Instagram BadCoding Project.
       </p>
 
       <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_.9fr]">
         <div class="bc-card p-7">
-          <div class="text-xs font-black uppercase tracking-[0.25em] text-slate-400">Channel Utama</div>
-          <h2 class="mt-3 text-3xl font-black text-white">Instagram BadCoding Project</h2>
+          <div class="text-xs font-black uppercase tracking-[0.25em] text-cyan-300">Channel Utama</div>
+          <h2 class="mt-3 text-3xl font-black text-white">WhatsApp Business</h2>
           <p class="bc-muted mt-4 text-sm">
-            Cocok untuk DM awal, tanya-tanya, diskusi ringan, atau mulai pembicaraan project.
+            Cocok untuk tanya-tanya awal, diskusi kebutuhan, atau mulai pembicaraan project.
           </p>
 
-          <div class="mt-7">
-            <a
-              href="https://www.instagram.com/badcodingproject?igsh=MWw3MmtzdjIxNm1z&utm_source=qr"
-              target="_blank"
-              rel="noreferrer"
-              class="bc-btn-primary"
-            >
-              Buka Instagram
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" class="bc-btn-primary">
+              Chat WhatsApp
             </a>
+            <a href={`mailto:${email}`} class="bc-btn-secondary">
+              Kirim Email
+            </a>
+          </div>
+
+          <div class="mt-6 grid gap-3 text-sm text-slate-300">
+            <div class="bc-card-soft p-4">
+              <div class="font-black text-white">WhatsApp</div>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" class="mt-1 block text-cyan-300">
+                081271808121
+              </a>
+            </div>
+            <div class="bc-card-soft p-4">
+              <div class="font-black text-white">Email</div>
+              <a href={`mailto:${email}`} class="mt-1 block text-cyan-300">
+                {email}
+              </a>
+            </div>
           </div>
         </div>
 
         <div class="bc-card p-7">
-          <div class="text-xs font-black uppercase tracking-[0.25em] text-slate-400">Status Kontak Lainnya</div>
-          <div class="mt-5 grid gap-4">
+          <div class="text-xs font-black uppercase tracking-[0.25em] text-orange-300">Sosial Media</div>
+          <h2 class="mt-3 text-3xl font-black text-white">BadCoding Project</h2>
+          <p class="bc-muted mt-4 text-sm">
+            Instagram digunakan untuk update brand, karya, proses, dan komunikasi awal.
+          </p>
+
+          <div class="mt-7">
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="bc-btn-secondary"
+            >
+              Buka Instagram
+            </a>
+          </div>
+
+          <div class="mt-6 grid gap-4">
             <div class="bc-card-soft p-4">
-              <div class="font-black text-white">WhatsApp</div>
-              <div class="mt-1 text-sm text-slate-400">Segera ditambahkan</div>
+              <div class="font-black text-white">Instagram</div>
+              <div class="mt-1 text-sm text-slate-400">BadCoding Project</div>
             </div>
             <div class="bc-card-soft p-4">
-              <div class="font-black text-white">Email</div>
-              <div class="mt-1 text-sm text-slate-400">Segera ditambahkan</div>
+              <div class="font-black text-white">GitHub</div>
+              <div class="mt-1 text-sm text-slate-400">Menyusul</div>
             </div>
             <div class="bc-card-soft p-4">
-              <div class="font-black text-white">LinkedIn / GitHub</div>
-              <div class="mt-1 text-sm text-slate-400">Sedang dipersiapkan untuk identitas brand yang lebih lengkap</div>
+              <div class="font-black text-white">LinkedIn</div>
+              <div class="mt-1 text-sm text-slate-400">Menyusul</div>
             </div>
           </div>
         </div>

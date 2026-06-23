@@ -3,6 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
+const whatsappUrl = 'https://wa.me/6281271808121?text=Halo%20BadCoding%20Project%2C%20saya%20mau%20diskusi%20project%20website%20atau%20aplikasi.';
+const email = 'badcoding3@gmail.com';
+const instagramUrl = 'https://www.instagram.com/badcodingproject?igsh=MWw3MmtzdjIxNm1z&utm_source=qr';
+
 const services = [
   ['Website Development', 'Company profile, landing page, dan website bisnis dengan visual kuat.'],
   ['Web App Development', 'Dashboard, booking system, admin panel, dan sistem internal custom.'],
@@ -40,43 +44,63 @@ const process = [
   <div class="progress-line"><span id="progress-bar"></span></div>
 
   <div class="slide-dots" aria-label="Slide navigation">
-    <a class="slide-dot" href="#hero" aria-label="Hero"></a>
-    <a class="slide-dot" href="#about" aria-label="Tentang"></a>
-    <a class="slide-dot" href="#team" aria-label="Tim"></a>
-    <a class="slide-dot" href="#services" aria-label="Layanan"></a>
-    <a class="slide-dot" href="#portfolio" aria-label="Portofolio"></a>
-    <a class="slide-dot" href="#process" aria-label="Proses"></a>
-    <a class="slide-dot" href="#cta" aria-label="CTA"></a>
+    <a class="slide-dot" href="#hero"></a>
+    <a class="slide-dot" href="#about"></a>
+    <a class="slide-dot" href="#team"></a>
+    <a class="slide-dot" href="#services"></a>
+    <a class="slide-dot" href="#portfolio"></a>
+    <a class="slide-dot" href="#process"></a>
+    <a class="slide-dot" href="#cta"></a>
   </div>
 
   <Navbar />
 
   <main class="deck">
     <section id="hero" class="deck-section">
-      <div class="orb orb-cyan right-[5%] top-[12%] h-72 w-72"></div>
-      <div class="orb orb-orange left-[5%] bottom-[8%] h-60 w-60"></div>
+      <div class="orb orb-cyan right-[4%] top-[10%] h-72 w-72"></div>
+      <div class="orb orb-orange left-[4%] bottom-[8%] h-60 w-60"></div>
 
-      <div class="bc-container grid items-center gap-10 lg:grid-cols-[1.08fr_.92fr]">
-        <div class="slide-content">
+      <div class="bc-container hero-grid">
+        <div class="hero-copy slide-content">
           <span class="slide-kicker">⚡ Web & App Development Partner</span>
 
-          <h1 class="slide-title mt-6 max-w-5xl">
-            <span class="text-white">Bad</span><span class="text-cyan-300">Coding</span>
-            bikin website & aplikasi yang
-            <span class="text-orange-300">niat dari awal</span>.
+          <h1 class="hero-title mt-6">
+            Website & aplikasi modern buat bisnis yang ingin
+            <span class="text-cyan-300"> tampil beda</span>.
           </h1>
 
-          <p class="slide-text mt-7 max-w-2xl text-lg">
-            Berawal dari kelompok skripsi, BadCoding Project dibangun untuk tumbuh jadi tim digital
-            yang serius di bidang web & app development.
+          <p class="hero-desc mt-7">
+            BadCoding Project membantu membangun company profile, web app, dashboard admin,
+            sistem booking, dan solusi digital custom dengan desain atraktif, rapi, dan siap dikembangkan.
           </p>
 
-          <div class="mt-9 flex flex-wrap gap-4">
-            <a href="#about" class="bc-btn-primary magnet">Mulai Cerita <span>↓</span></a>
-            <a href="/kontak" class="bc-btn-secondary magnet">Diskusikan Project</a>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" class="bc-btn-primary magnet">
+              Diskusikan Project
+              <span>↗</span>
+            </a>
+            <a href="#about" class="bc-btn-secondary magnet">
+              Lihat Cerita
+              <span>↓</span>
+            </a>
           </div>
 
-          <div class="mt-10 marquee max-w-2xl">
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+            <div class="bc-card-soft p-4">
+              <div class="text-2xl font-black text-cyan-300">3</div>
+              <div class="mt-1 text-xs font-bold uppercase tracking-[.2em] text-slate-400">Founding Team</div>
+            </div>
+            <div class="bc-card-soft p-4">
+              <div class="text-2xl font-black text-orange-300">Web</div>
+              <div class="mt-1 text-xs font-bold uppercase tracking-[.2em] text-slate-400">Development</div>
+            </div>
+            <div class="bc-card-soft p-4">
+              <div class="text-2xl font-black text-white">App</div>
+              <div class="mt-1 text-xs font-bold uppercase tracking-[.2em] text-slate-400">Custom System</div>
+            </div>
+          </div>
+
+          <div class="mt-8 marquee max-w-2xl">
             <div class="marquee-track">
               {stacks.map((stack) => <span class="bc-tag">{stack}</span>)}
             </div>
@@ -86,18 +110,20 @@ const process = [
           </div>
         </div>
 
-        <div class="mascot-stage slide-visual">
-          <div class="mascot-glow float-a"></div>
-          <div class="mascot-img board-version float-b" style="background-image:url('/images/bambang-python.png');"></div>
-
-          <div class="floating-badge left-0 top-[10%] float-a hidden md:block">
-            <div class="text-xs font-black uppercase tracking-[.24em] text-orange-300">Mascot</div>
-            <div class="mt-1 text-xl font-black">Bambang Python</div>
+        <div class="hero-visual-card slide-visual">
+          <div class="hero-mini-card top">
+            <div class="text-xs font-black uppercase tracking-[.25em] text-orange-300">Mascot</div>
+            <div class="mt-1 text-xl font-black text-white">Bambang Python</div>
           </div>
 
-          <div class="floating-badge bottom-[8%] right-0 float-b hidden md:block">
-            <div class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Tagline</div>
-            <div class="mt-1 text-base font-black">“Bad” di nama, bagus di hasil.</div>
+          <div class="hero-mascot float-b"></div>
+
+          <div class="hero-mini-card bottom">
+            <div class="text-xs font-black uppercase tracking-[.25em] text-cyan-300">Kontak Cepat</div>
+            <div class="mt-2 grid gap-1 text-sm font-bold text-white">
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" class="hover:text-cyan-300">WA: 081271808121</a>
+              <a href={`mailto:${email}`} class="hover:text-cyan-300">Email: {email}</a>
+            </div>
           </div>
         </div>
       </div>
@@ -108,7 +134,7 @@ const process = [
         <div class="slide-visual">
           <div class="glass-card p-5">
             <div class="relative min-h-[500px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,rgba(41,197,255,.18),rgba(255,147,77,.10))]">
-              <div class="mascot-img board-version" style="background-image:url('/images/bambang-python.png');"></div>
+              <div class="mascot-img"></div>
 
               <div class="absolute bottom-5 left-5 right-5 rounded-3xl border border-white/10 bg-slate-950/75 p-5 backdrop-blur-xl">
                 <div class="text-xs font-black uppercase tracking-[.25em] text-cyan-300">Origin Story</div>
@@ -227,7 +253,7 @@ const process = [
       <div class="bc-container">
         <div class="slide-content max-w-4xl">
           <span class="slide-kicker">⚙ Proses Kerja</span>
-          <h2 class="slide-subtitle mt-6">Kayak slide presentasi, alurnya harus jelas dari awal sampai launch.</h2>
+          <h2 class="slide-subtitle mt-6">Alurnya jelas dari ngobrol, desain, development, sampai launch.</h2>
         </div>
 
         <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -253,21 +279,29 @@ const process = [
               <span class="slide-kicker">📩 Final Slide</span>
               <h2 class="slide-subtitle mt-6">Punya ide website atau aplikasi? Kita bahas dulu.</h2>
               <p class="slide-text mt-6 max-w-2xl">
-                BadCoding Project siap bantu dari konsep, desain, development,
-                sampai website atau aplikasi kamu siap online.
+                Hubungi BadCoding Project lewat WhatsApp Business atau email.
+                Kita mulai dari diskusi santai, lalu susun arah project yang jelas.
               </p>
 
-              <div class="mt-8 flex flex-wrap gap-4">
-                <a href="/kontak" class="bc-btn-primary magnet">Diskusikan Project</a>
-                <a href="https://www.instagram.com/badcodingproject?igsh=MWw3MmtzdjIxNm1z&utm_source=qr" target="_blank" rel="noreferrer" class="bc-btn-secondary magnet">
-                  Instagram
+              <div class="mt-8 grid gap-3 sm:grid-cols-2">
+                <a href={whatsappUrl} target="_blank" rel="noreferrer" class="bc-btn-primary magnet">
+                  WhatsApp Business
                 </a>
+                <a href={`mailto:${email}`} class="bc-btn-secondary magnet">
+                  Email BadCoding
+                </a>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="bc-tag">WA: 081271808121</span>
+                <span class="bc-tag">Email: {email}</span>
+                <a href={instagramUrl} target="_blank" rel="noreferrer" class="bc-tag">Instagram</a>
               </div>
             </div>
 
             <div class="mascot-stage min-h-[420px]">
               <div class="mascot-glow float-a"></div>
-              <div class="mascot-img board-version float-b" style="background-image:url('/images/bambang-python.png');"></div>
+              <div class="mascot-img float-b"></div>
             </div>
           </div>
         </div>
@@ -298,16 +332,16 @@ const process = [
 
     gsap.ticker.lagSmoothing(0);
 
-    const sections = gsap.utils.toArray<HTMLElement>('.deck-section');
-    const dots = gsap.utils.toArray<HTMLElement>('.slide-dot');
-    const progressBar = document.querySelector<HTMLElement>('#progress-bar');
+    const sections = Array.from(document.querySelectorAll('.deck-section'));
+    const dots = Array.from(document.querySelectorAll('.slide-dot'));
+    const progressBar = document.querySelector('#progress-bar');
 
     sections.forEach((section, index) => {
       const content = section.querySelectorAll('.slide-content > *');
-      const visual = section.querySelectorAll('.slide-visual, .neon-card, .glass-card, .bc-tag');
+      const visual = section.querySelectorAll('.slide-visual, .neon-card, .glass-card, .bc-tag, .hero-visual-card');
 
-      gsap.set(content, { opacity: 0, y: 60 });
-      gsap.set(visual, { opacity: 0, y: 80, scale: 0.96 });
+      gsap.set(content, { opacity: 0, y: 54 });
+      gsap.set(visual, { opacity: 0, y: 64, scale: 0.97 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -323,21 +357,21 @@ const process = [
       tl.to(content, {
         opacity: 1,
         y: 0,
-        duration: 0.9,
-        stagger: 0.12,
+        duration: 0.85,
+        stagger: 0.1,
         ease: 'power3.out',
       })
       .to(visual, {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.9,
+        duration: 0.85,
         stagger: 0.08,
         ease: 'power3.out',
-      }, '-=0.55');
+      }, '-=0.5');
     });
 
-    function activateDot(index: number) {
+    function activateDot(index) {
       dots.forEach((dot, dotIndex) => {
         dot.classList.toggle('is-active', dotIndex === index);
       });
@@ -365,7 +399,7 @@ const process = [
       });
     });
 
-    document.querySelectorAll<HTMLElement>('.tilt-card').forEach((card) => {
+    document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('mousemove', (event) => {
         const rect = card.getBoundingClientRect();
         const x = event.clientX - rect.left;
@@ -393,15 +427,15 @@ const process = [
       });
     });
 
-    document.querySelectorAll<HTMLElement>('.magnet').forEach((button) => {
+    document.querySelectorAll('.magnet').forEach((button) => {
       button.addEventListener('mousemove', (event) => {
         const rect = button.getBoundingClientRect();
         const x = event.clientX - rect.left - rect.width / 2;
         const y = event.clientY - rect.top - rect.height / 2;
 
         gsap.to(button, {
-          x: x * 0.18,
-          y: y * 0.18,
+          x: x * 0.15,
+          y: y * 0.15,
           duration: 0.25,
           ease: 'power2.out',
         });

@@ -1,0 +1,88 @@
+---
+const currentPath = Astro.url.pathname;
+
+const menus = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Layanan', href: '/layanan' },
+  { label: 'Portofolio', href: '/portofolio' },
+  { label: 'Proses Kerja', href: '/proses-kerja' },
+  { label: 'Tentang Kami', href: '/tentang-kami' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Kontak', href: '/kontak' },
+];
+---
+
+<header class="fixed left-0 right-0 top-0 z-50 border-b border-white/8 bg-slate-950/55 backdrop-blur-2xl">
+  <nav class="bc-container flex items-center justify-between py-4">
+    <a href="/" class="flex items-center gap-3">
+      <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-lg font-black text-cyan-300 shadow-[0_0_30px_rgba(41,197,255,.12)]">
+        BC
+      </span>
+
+      <div class="leading-tight">
+        <div class="text-lg font-black tracking-tight">
+          <span class="text-orange-400">Bad</span><span class="text-cyan-300">Coding</span><span class="text-white">Project</span>
+        </div>
+        <div class="hidden text-[10px] uppercase tracking-[0.28em] text-slate-400 sm:block">Web & App Development</div>
+      </div>
+    </a>
+
+    <div class="hidden items-center gap-6 lg:flex">
+      {menus.map((menu) => {
+        const active = currentPath === menu.href;
+        return (
+          <a
+            href={menu.href}
+            class:list={[
+              "text-sm font-semibold transition",
+              active ? "text-white" : "text-slate-300 hover:text-white"
+            ]}
+          >
+            {menu.label}
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="hidden lg:block">
+      <a href="/kontak" class="bc-btn-primary px-6 py-3 text-sm">Diskusikan Project</a>
+    </div>
+
+    <button
+      id="mobile-menu-button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white lg:hidden"
+      aria-label="Toggle menu"
+    >
+      ☰
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-white/8 bg-slate-950/95 lg:hidden">
+    <div class="bc-container grid gap-4 py-5">
+      {menus.map((menu) => {
+        const active = currentPath === menu.href;
+        return (
+          <a
+            href={menu.href}
+            class:list={[
+              "rounded-2xl px-4 py-3 text-sm font-semibold transition",
+              active ? "bg-white/10 text-white" : "bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
+            ]}
+          >
+            {menu.label}
+          </a>
+        );
+      })}
+      <a href="/kontak" class="bc-btn-primary mt-1 px-5 py-3 text-sm">Diskusikan Project</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector('#mobile-menu-button');
+  const menu = document.querySelector('#mobile-menu');
+
+  button?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

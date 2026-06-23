@@ -1,0 +1,18 @@
+---
+import '../styles/global.css';
+
+const { title = 'BadCoding Project' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="BadCoding Project adalah partner web dan app development untuk bisnis modern." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

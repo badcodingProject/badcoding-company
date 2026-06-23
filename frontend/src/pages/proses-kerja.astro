@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const process = [
+  'Ngobrol untuk pahami kebutuhan dan arah project.',
+  'Analisis tujuan, target user, dan masalah yang ingin diselesaikan.',
+  'Susun struktur, flow, dan desain yang relevan.',
+  'Development dengan stack yang pas untuk kebutuhan.',
+  'Testing, revisi, dan penyempurnaan sebelum live.',
+  'Launch, support, dan maintenance untuk kelanjutan project.',
+];
+---
+
+<BaseLayout title="Proses Kerja - BadCoding Project">
+  <Navbar />
+
+  <main class="py-16 md:py-20">
+    <section class="bc-container">
+      <span class="bc-kicker">⚙ Proses Kerja</span>
+      <h1 class="bc-title mt-6 max-w-4xl">Cara kami bekerja: simpel, jelas, dan enak dibawa jalan bareng.</h1>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {process.map((step, index) => (
+          <div class="bc-card p-6">
+            <div class="text-4xl font-black text-cyan-300">0{index + 1}</div>
+            <p class="mt-4 text-base font-semibold leading-8 text-slate-200">{step}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

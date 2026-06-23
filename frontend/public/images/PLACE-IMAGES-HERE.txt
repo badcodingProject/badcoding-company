@@ -1,0 +1,9 @@
+Simpan file maskot di folder ini dengan nama berikut agar otomatis tampil di website:
+
+1. /public/images/bambang-badcoding.png
+   -> versi gambar logo + maskot Bambang Python
+
+2. /public/images/bambang.png
+   -> versi maskot Bambang saja
+
+Kalau file belum ada, layout website tetap jalan, tapi gambar maskot belum tampil.

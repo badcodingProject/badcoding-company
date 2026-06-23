@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const services = [
+  ['Website Development', 'Website company profile, landing page, katalog, hingga website bisnis yang cepat dan profesional.'],
+  ['Web App Development', 'Sistem booking, admin panel, dashboard operasional, dan aplikasi web sesuai kebutuhan bisnis.'],
+  ['Mobile App Development', 'Solusi mobile untuk memperluas jangkauan layanan dan meningkatkan engagement pengguna.'],
+  ['UI/UX Design', 'Desain yang enak dipakai, clean, konsisten, dan punya karakter.'],
+  ['Maintenance & Support', 'Perbaikan bug, update fitur, support teknis, dan optimasi setelah project live.'],
+  ['Consultation & Strategy', 'Validasi ide, penyusunan kebutuhan, dan arah pengembangan digital yang lebih terukur.'],
+];
+---
+
+<BaseLayout title="Layanan - BadCoding Project">
+  <Navbar />
+
+  <main class="py-16 md:py-20">
+    <section class="bc-container">
+      <span class="bc-kicker">🛠 Layanan</span>
+      <h1 class="bc-title mt-6 max-w-4xl">Layanan digital yang kami siapkan untuk bantu bisnis berkembang.</h1>
+      <p class="bc-muted mt-6 max-w-2xl">
+        Dari tampilan company profile sampai sistem custom, kami bangun dengan fokus ke fungsi, visual, dan scalability.
+      </p>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {services.map(([title, desc]) => (
+          <div class="bc-card p-6">
+            <div class="inline-flex rounded-2xl bg-cyan-400/10 px-3 py-2 text-sm font-black text-cyan-300">{title}</div>
+            <p class="bc-muted mt-4 text-sm">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

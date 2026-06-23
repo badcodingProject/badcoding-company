@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const team = [
+  {
+    name: 'Ahmad Khalifah Al Fath',
+    call: 'Al',
+    internet: 'Junettt',
+    role: 'Founder · Vision & Direction',
+    desc: 'Pencetus ide BadCoding dan orang yang mendorong supaya ini tidak berhenti hanya sebagai kelompok skripsi.'
+  },
+  {
+    name: 'Henri Ardianto',
+    call: 'Hento',
+    internet: 'Henri Cilacap',
+    role: 'Co-Founder · Development',
+    desc: 'Diajak lebih dulu untuk menyatukan tim dan membangun pondasi kerja sama yang kuat.'
+  },
+  {
+    name: 'Rafli Andrias Saputra',
+    call: 'Kiwil',
+    internet: 'Kiwil',
+    role: 'Co-Founder · Collaboration',
+    desc: 'Masuk melengkapi tim saat kelompok masih kurang satu orang dan langsung menjadi bagian penting dari perjalanan BadCoding.'
+  },
+];
+---
+
+<BaseLayout title="Tentang Kami - BadCoding Project">
+  <Navbar />
+
+  <main class="py-16 md:py-20">
+    <section class="bc-container">
+      <span class="bc-kicker">🏁 Tentang Kami</span>
+      <h1 class="bc-title mt-6 max-w-4xl">
+        BadCoding Project dibangun dari mimpi sederhana untuk bikin sesuatu yang <span class="text-cyan-300">berlanjut</span>.
+      </h1>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_.9fr]">
+        <div class="bc-muted space-y-5">
+          <p>
+            BadCoding Project berasal dari ide Ahmad Khalifah Al Fath (Al / Junettt)
+            yang sebenarnya sudah kepikiran sekitar dua tahun sebelumnya.
+            Waktu itu, idenya sudah ada, tapi timnya belum.
+          </p>
+          <p>
+            Saat masa skripsi datang, Al mengajak Henri Ardianto (Hento / Henri Cilacap)
+            untuk satu kelompok. Ketika pendaftaran skripsi masih kurang satu orang,
+            diajaklah Rafli Andrias Saputra (Kiwil) dan terbentuklah tim yang lengkap.
+          </p>
+          <p>
+            Untuk nama, dipilih pendekatan kebalikan: kata <strong class="text-white">Bad</strong>
+            justru dipakai supaya hasilnya harus <strong class="text-white">bagus</strong>.
+            Dari situ lahir nama <strong class="text-white">BadCoding</strong>.
+          </p>
+          <p>
+            Sejak awal, BadCoding tidak dimaksudkan berhenti di kampus saja.
+            Visi kami adalah membawanya tumbuh perlahan sebagai project sampingan,
+            lalu berkembang menjadi entitas digital yang lebih serius di masa depan.
+          </p>
+        </div>
+
+        <div class="bc-card overflow-hidden p-4">
+          <div class="min-h-[420px] rounded-[1.5rem] border border-white/8 bg-[linear-gradient(180deg,rgba(41,197,255,.16),rgba(255,147,77,.08))] bg-center bg-no-repeat"
+               style="background-image:url('/images/bambang-python.png'); background-size:contain;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bc-section">
+      <div class="bc-container">
+        <div class="mb-8">
+          <span class="bc-kicker">👥 Tim Pendiri</span>
+          <h2 class="bc-subtitle mt-5">Orang-orang di balik langkah awal BadCoding.</h2>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          {team.map((member) => (
+            <div class="bc-card p-6">
+              <div class="text-xs font-black uppercase tracking-[0.25em] text-slate-400">{member.role}</div>
+              <h3 class="mt-3 text-2xl font-black text-white">{member.name}</h3>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="bc-tag">Panggilan: {member.call}</span>
+                <span class="bc-tag">Internet: {member.internet}</span>
+              </div>
+              <p class="bc-muted mt-5 text-sm">{member.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
